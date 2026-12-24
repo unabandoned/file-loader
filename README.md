@@ -1,20 +1,25 @@
-<div align="center">
-  <a href="https://github.com/webpack/webpack">
-    <img width="200" height="200" src="https://webpack.js.org/assets/icon-square-big.svg">
-  </a>
-</div>
-
-[![npm][npm]][npm-url]
-[![node][node]][node-url]
-[![deps][deps]][deps-url]
-[![tests][tests]][tests-url]
-[![coverage][cover]][cover-url]
-[![chat][chat]][chat-url]
-[![size][size]][size-url]
-
 # file-loader
 
-**DEPRECATED for v5**: please consider migrating to [`asset modules`](https://webpack.js.org/guides/asset-modules/).
+> **This is the `unabandoned` fork.** Upstream `file-loader` has not released since 6.2.0 (October 2020).
+> This fork is published as
+> [`@unabandoned/file-loader`](https://www.npmjs.com/package/@unabandoned/file-loader) with its dependencies
+> kept current. To switch without touching your webpack config, alias it:
+>
+> ```bash
+> npm install file-loader@npm:@unabandoned/file-loader
+> ```
+>
+> What changed since 6.2.0:
+>
+> - It needs webpack 5 and Node 22.12 or later.
+> - `[hash]` and `[contenthash]` use `xxhash64`, as webpack does, instead of `md4`, so default
+>   file names change once and are 16 characters long. Write `[md4:contenthash]` to keep the old
+>   ones.
+> - `[emoji]` is gone, and `base62` and similar digests come out differently.
+>
+> Report problems with the fork [here](https://github.com/unabandoned/file-loader/issues), not upstream.
+
+For new webpack 5 projects, prefer [`asset modules`](https://webpack.js.org/guides/asset-modules/).
 
 The `file-loader` resolves `import`/`require()` on a file into a url and emits the file into the output directory.
 
@@ -23,7 +28,7 @@ The `file-loader` resolves `import`/`require()` on a file into a url and emits t
 To begin, you'll need to install `file-loader`:
 
 ```console
-$ npm install file-loader --save-dev
+$ npm install file-loader@npm:@unabandoned/file-loader --save-dev
 ```
 
 Import (or `require`) the target file(s) in one of the bundle's files:
@@ -451,31 +456,17 @@ Default: `file.query`
 
 The query of the resource, i.e. `?foo=bar`.
 
-### `[emoji]`
-
-Type: `String`
-Default: `undefined`
-
-A random emoji representation of `content`.
-
-### `[emoji:<length>]`
-
-Type: `String`
-Default: `undefined`
-
-Same as above, but with a customizable number of emojis
-
 ### `[hash]`
 
 Type: `String`
-Default: `md4`
+Default: `xxhash64`
 
 Specifies the hash method to use for hashing the file content.
 
 ### `[contenthash]`
 
 Type: `String`
-Default: `md4`
+Default: `xxhash64`
 
 Specifies the hash method to use for hashing the file content.
 
@@ -492,14 +483,14 @@ Default: `'hex'`
 
 The [digest](https://en.wikipedia.org/wiki/Cryptographic_hash_function) that the
 hash function should use. Valid values include: base26, base32, base36,
-base49, base52, base58, base62, base64, and hex.
+base49, base52, base58, base62, base64, base64safe, and hex.
 
 #### `hashType`
 
 Type: `String`
-Default: `'md4'`
+Default: `'xxhash64'`
 
-The type of hash that the hash function should use. Valid values include: `md4`, `md5`, `sha1`, `sha256`, and `sha512`.
+The type of hash that the hash function should use. Valid values include: `xxhash64`, `md4`, `md5`, `sha1`, `sha256`, and `sha512`.
 
 #### `length`
 
@@ -739,27 +730,6 @@ Result when run with `NAMESPACE=dev` env variable:
 https://cache-dev.myserver.net/web/static/assets/image.somehash.png
 ```
 
-## Contributing
-
-Please take a moment to read our contributing guidelines if you haven't yet done so.
-
-[CONTRIBUTING](./.github/CONTRIBUTING.md)
-
 ## License
 
 [MIT](./LICENSE)
-
-[npm]: https://img.shields.io/npm/v/file-loader.svg
-[npm-url]: https://npmjs.com/package/file-loader
-[node]: https://img.shields.io/node/v/file-loader.svg
-[node-url]: https://nodejs.org
-[deps]: https://david-dm.org/webpack-contrib/file-loader.svg
-[deps-url]: https://david-dm.org/webpack-contrib/file-loader
-[tests]: https://github.com/webpack-contrib/file-loader/workflows/file-loader/badge.svg
-[tests-url]: https://github.com/webpack-contrib/file-loader/actions
-[cover]: https://codecov.io/gh/webpack-contrib/file-loader/branch/master/graph/badge.svg
-[cover-url]: https://codecov.io/gh/webpack-contrib/file-loader
-[chat]: https://img.shields.io/badge/gitter-webpack%2Fwebpack-brightgreen.svg
-[chat-url]: https://gitter.im/webpack/webpack
-[size]: https://packagephobia.now.sh/badge?p=file-loader
-[size-url]: https://packagephobia.now.sh/result?p=file-loader

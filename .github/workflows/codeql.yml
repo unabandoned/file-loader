@@ -1,0 +1,16 @@
+name: CodeQL
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  codeql:
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    uses: unabandoned/.github/.github/workflows/reusable-codeql.yml@a2d213ec3bf7e6cf69fccb248c9ddbf2e8518158 # main

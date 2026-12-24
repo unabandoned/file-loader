@@ -1,3 +1,5 @@
+'use strict';
+
 function normalizePath(path, stripTrailing) {
   if (path === '\\' || path === '/') {
     return '/';
@@ -15,11 +17,9 @@ function normalizePath(path, stripTrailing) {
   let prefix = '';
 
   if (len > 4 && path[3] === '\\') {
-    // eslint-disable-next-line prefer-destructuring
     const ch = path[2];
 
     if ((ch === '?' || ch === '.') && path.slice(0, 2) === '\\\\') {
-      // eslint-disable-next-line no-param-reassign
       path = path.slice(2);
       prefix = '//';
     }
@@ -34,5 +34,4 @@ function normalizePath(path, stripTrailing) {
   return prefix + segs.join('/');
 }
 
-// eslint-disable-next-line import/prefer-default-export
-export { normalizePath };
+module.exports = { normalizePath };
