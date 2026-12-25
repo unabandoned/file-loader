@@ -1,0 +1,25 @@
+schema: 1
+
+package: "@unabandoned/file-loader"
+
+upstream:
+  repo: webpack-contrib/file-loader
+  reason: "no release since 6.2.0 in October 2020"
+
+summary: >-
+  A webpack loader that emits an imported file into the output directory and resolves the
+  import to its URL.
+
+why-forked: >-
+  Docusaurus 3 still loads images, fonts and downloads through file-loader, and upstream
+  holds it on loader-utils 2 and schema-utils 3. The fork moves both to their current
+  majors and drops the Babel build.
+
+used-by:
+  - consumer: TheTechNetwork/obico-server
+    purpose: >-
+      the documentation website, through @docusaurus/utils
+
+status: active
+
+tags: [webpack, loader, docusaurus]

@@ -1,0 +1,14 @@
+name: publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write   # required for OIDC on the calling job
+jobs:
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: unabandoned/.github/.github/workflows/reusable-publish.yml@a2d213ec3bf7e6cf69fccb248c9ddbf2e8518158 # main
+    secrets: inherit

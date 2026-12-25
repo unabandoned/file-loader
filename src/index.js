@@ -1,12 +1,15 @@
-import path from 'path';
+'use strict';
 
-import { getOptions, interpolateName } from 'loader-utils';
-import { validate } from 'schema-utils';
+const path = require('path');
 
-import schema from './options.json';
-import { normalizePath } from './utils';
+const { interpolateName } = require('loader-utils');
+const { validate } = require('schema-utils');
 
-export default function loader(content) {
+const { getOptions } = require('./getOptions');
+const schema = require('./options.json');
+const { normalizePath } = require('./utils');
+
+function loader(content) {
   const options = getOptions(this);
 
   validate(schema, options, {
@@ -62,11 +65,11 @@ export default function loader(content) {
       const idx = normalizedName.indexOf('?');
 
       if (idx >= 0) {
-        normalizedName = normalizedName.substr(0, idx);
+        normalizedName = normalizedName.slice(0, idx);
       }
 
       const isImmutable = /\[([^:\]]+:)?(hash|contenthash)(:[^\]]+)?]/gi.test(
-        normalizedName
+        normalizedName,
       );
 
       if (isImmutable === true) {
@@ -75,7 +78,7 @@ export default function loader(content) {
     }
 
     assetInfo.sourceFilename = normalizePath(
-      path.relative(this.rootContext, this.resourcePath)
+      path.relative(this.rootContext, this.resourcePath),
     );
 
     this.emitFile(outputPath, content, null, assetInfo);
@@ -87,4 +90,5 @@ export default function loader(content) {
   return `${esModule ? 'export default' : 'module.exports ='} ${publicPath};`;
 }
 
-export const raw = true;
+module.exports = loader;
+module.exports.raw = true;

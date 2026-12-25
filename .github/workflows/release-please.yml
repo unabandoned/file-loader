@@ -1,0 +1,14 @@
+name: release-please
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release-please:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: unabandoned/.github/.github/workflows/reusable-release-please.yml@a2d213ec3bf7e6cf69fccb248c9ddbf2e8518158 # main
+    secrets: inherit
