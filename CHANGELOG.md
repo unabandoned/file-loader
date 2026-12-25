@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [7.0.0](https://github.com/unabandoned/file-loader/compare/file-loader-v6.2.0...file-loader-v7.0.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* onboard as @unabandoned/file-loader on webpack 5 ([#1](https://github.com/unabandoned/file-loader/issues/1))
+
+### Features
+
+* onboard as @unabandoned/file-loader on webpack 5 ([#1](https://github.com/unabandoned/file-loader/issues/1)) ([2e70396](https://github.com/unabandoned/file-loader/commit/2e703962f1824e172282b97eaa8e9246d700af5d))
+
 ## [6.2.0](https://github.com/webpack-contrib/file-loader/compare/v6.1.1...v6.2.0) (2020-10-27)
 
 
