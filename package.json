@@ -1,6 +1,6 @@
 {
   "name": "@unabandoned/file-loader",
-  "version": "6.2.0",
+  "version": "7.0.0",
   "description": "A webpack loader that emits a file and resolves the import to its URL",
   "homepage": "https://github.com/unabandoned/file-loader#readme",
   "repository": {
