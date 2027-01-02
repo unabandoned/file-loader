@@ -10,5 +10,5 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: unabandoned/.github/.github/workflows/reusable-publish.yml@fb8b477da701d68ba2be21159659394cdf0263f1 # v1.4.0
+    uses: unabandoned/.github/.github/workflows/reusable-publish.yml@c6eb2ec88743ccac5f3500f228565016079e0d9d # v1.4.25
     secrets: inherit
